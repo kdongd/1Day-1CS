@@ -1,360 +1,549 @@
-# 📚 1day-1CS · 매일 CS 면접 대비 기록
-
-[![Instagram](https://img.shields.io/badge/Instagram-@dci.jdev-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/dci.jdev/)
-
-백엔드 개발자 취업을 준비하며 매일 CS 면접 질문 하나씩 공부하고 기록하는 저장소입니다.  
-2026.11.05부터는 공부한 질문을 면접관과 지원자의 질의응답 형식으로 인스타그램 릴스로 만들어 올리고 있습니다.
-
-- **다루는 분야**: 운영체제 · 네트워크 · 데이터베이스 · 자료구조/알고리즘 · Java · Spring/JPA
-- **표시**: 📹 인스타그램 릴스로 제작한 주제 · 📝 정리한 면접 질문
-
----
-
-### 🗓️ 2026년 10월
-
-#### 2026.10.13
-📝 **교착 상태(Deadlock)란?** · `운영체제`
-- **정의**: 둘 이상의 프로세스가 서로가 가진 자원을 기다리며 무한히 멈춰 있는 상태
-- **발생 조건**: 상호 배제, 점유와 대기, 비선점, 순환 대기 (4가지 모두 만족해야 발생)
-- **해결**: 예방(조건 하나를 깨기), 회피(은행원 알고리즘), 탐지 후 회복
-
-#### 2026.10.14
-📝 **뮤텍스와 세마포어의 차이는?** · `운영체제`
-- **뮤텍스**: 하나의 스레드만 임계 구역에 들어가게 하는 락, 락을 건 스레드만 해제 가능
-- **세마포어**: 카운터 값만큼 여러 스레드의 동시 접근 허용, 소유 개념 없이 다른 스레드도 해제 가능
-- **차이**: 카운터가 1인 이진 세마포어는 뮤텍스와 비슷하지만 소유권 유무가 다름
-
-#### 2026.10.15
-📝 **가상 메모리와 페이징이란?** · `운영체제`
-- **가상 메모리**: 실제 메모리보다 큰 주소 공간을 제공하고, 필요한 부분만 메모리에 올리는 기법
-- **페이징**: 메모리를 고정 크기 페이지/프레임으로 나누고 페이지 테이블로 주소 변환, 외부 단편화 없음
-- **페이지 폴트**: 필요한 페이지가 메모리에 없으면 디스크에서 가져옴
-
-#### 2026.10.16
-📝 **페이지 교체 알고리즘은?** · `운영체제`
-- **정의**: 메모리가 가득 찼을 때 어떤 페이지를 내보낼지 정하는 방법
-- **종류**: FIFO(먼저 들어온 것), LRU(가장 오래 사용 안 한 것), LFU(사용 횟수가 가장 적은 것), OPT(앞으로 가장 오래 안 쓸 것, 이론상 최적)
-- **실제**: 구현 가능하면서 성능이 좋은 LRU 계열을 주로 사용
-
-#### 2026.10.17
-📝 **동기/비동기, 블로킹/논블로킹의 차이는?** · `운영체제`
-- **동기/비동기**: 작업 결과를 호출한 쪽이 직접 기다려 처리하는지(동기), 완료 알림·콜백으로 받는지(비동기)
-- **블로킹/논블로킹**: 호출한 함수가 제어권을 바로 돌려주는지 여부
-- **조합**: 두 개념은 별개라 비동기+논블로킹, 동기+블로킹 등 조합이 가능
-
-#### 2026.10.18
-📝 **OSI 7계층이란?** · `네트워크`
-- **정의**: 네트워크 통신을 7단계로 나눈 모델 (물리 → 데이터 링크 → 네트워크 → 전송 → 세션 → 표현 → 응용)
-- **주요 계층**: 네트워크 계층은 IP·라우팅, 전송 계층은 TCP/UDP, 응용 계층은 HTTP·DNS
-- **장점**: 문제 발생 지점을 찾기 쉽고 계층별로 독립적으로 변경 가능, 실제 인터넷은 TCP/IP 4계층 모델 사용
-
-#### 2026.10.19
-📝 **3-way handshake와 4-way handshake란?** · `네트워크`
-- **3-way**: SYN → SYN+ACK → ACK로 양쪽이 통신 준비가 됐음을 확인하고 연결 수립
-- **4-way**: FIN → ACK → FIN → ACK로 양쪽이 각자 데이터 전송을 끝내고 연결 종료
-- **TIME_WAIT**: 늦게 도착하는 패킷 처리와 마지막 ACK 유실에 대비해 잠시 대기
-
-#### 2026.10.20
-📝 **HTTP 상태 코드는?** · `네트워크`
-- **2xx·3xx**: 성공(200 OK, 201 Created, 204 No Content), 리다이렉트(301, 302, 304)
-- **4xx·5xx**: 클라이언트 오류(400, 401, 403, 404, 409), 서버 오류(500, 502, 503)
-- **401 vs 403**: 401은 인증 안 됨(로그인 필요), 403은 인증은 됐지만 권한 없음
-
-#### 2026.10.21
-📝 **CORS란?** · `네트워크`
-- **동일 출처 정책**: 브라우저는 프로토콜·호스트·포트가 다른 출처의 응답 접근을 막음
-- **CORS**: 서버가 Access-Control-Allow-Origin 등의 헤더로 다른 출처의 요청을 허용하는 방식
-- **Preflight**: 단순 요청이 아니면 브라우저가 OPTIONS 요청을 먼저 보내 허용 여부를 확인
-
-#### 2026.10.22
-📝 **로드 밸런싱이란?** · `네트워크`
-- **정의**: 들어오는 트래픽을 여러 서버에 나눠 부하를 분산하고 장애에 대비하는 것
-- **L4 vs L7**: L4는 IP·포트 기반 분산, L7은 URL·헤더·쿠키 등 요청 내용 기반 분산
-- **분산 방식**: 라운드 로빈, 최소 연결, IP 해시
-
-#### 2026.10.23
-📝 **HTTP/1.1, HTTP/2, HTTP/3의 차이는?** · `네트워크`
-- **HTTP/1.1**: Keep-Alive로 연결 재사용, 앞 요청이 막히면 뒤가 기다리는 HOL Blocking 문제
-- **HTTP/2**: 하나의 연결에서 여러 요청을 동시에 처리하는 멀티플렉싱, 헤더 압축, 바이너리 프레이밍
-- **HTTP/3**: UDP 기반 QUIC으로 TCP 계층의 HOL Blocking 해결, 연결 수립도 빠름
-
-#### 2026.10.24
-📝 **트랜잭션 격리 수준이란?** · `데이터베이스`
-- **정의**: 동시에 실행되는 트랜잭션끼리 서로의 변경을 얼마나 볼 수 있는지 정한 단계
-- **단계**: READ UNCOMMITTED(Dirty Read) → READ COMMITTED(Non-Repeatable Read) → REPEATABLE READ(Phantom Read 가능) → SERIALIZABLE
-- **트레이드오프**: 높을수록 정합성은 좋아지고 동시 처리 성능은 떨어짐, MySQL InnoDB 기본은 REPEATABLE READ
-
-#### 2026.10.25
-📝 **조인의 종류는?** · `데이터베이스`
-- **INNER JOIN**: 양쪽 테이블에 모두 일치하는 행만
-- **OUTER JOIN**: LEFT/RIGHT는 한쪽 테이블 전부 + 다른 쪽 일치하는 행(없으면 NULL), FULL은 양쪽 전부
-- **기타**: CROSS JOIN(모든 조합), SELF JOIN(자기 자신과 조인)
-
-#### 2026.10.26
-📝 **SQL과 NoSQL의 차이는?** · `데이터베이스`
-- **SQL(RDB)**: 고정된 스키마, 테이블 간 관계, ACID 보장, 주로 수직 확장
-- **NoSQL**: 유연한 스키마, 수평 확장에 유리, 일관성보다 가용성을 택하는 경우가 많음
-- **NoSQL 종류**: Key-Value(Redis), Document(MongoDB), Column(Cassandra), Graph(Neo4j)
-
-#### 2026.10.27
-📝 **낙관적 락과 비관적 락의 차이는?** · `데이터베이스`
-- **비관적 락**: 충돌이 날 거라고 보고 먼저 락을 검 (SELECT ... FOR UPDATE), 충돌이 잦을 때 유리
-- **낙관적 락**: 충돌이 드물다고 보고 버전 컬럼으로 수정 시점에 충돌 확인, 실패하면 재시도
-- **JPA**: @Version으로 낙관적 락, @Lock(PESSIMISTIC_WRITE)로 비관적 락
-
-#### 2026.10.28
-📝 **B-Tree와 B+Tree의 차이는?** · `데이터베이스`
-- **B-Tree**: 모든 노드에 키와 데이터를 저장
-- **B+Tree**: 데이터는 리프 노드에만 저장하고, 리프 노드끼리 연결 리스트로 이어짐
-- **활용**: B+Tree는 범위 검색과 순차 탐색에 유리, MySQL InnoDB 인덱스가 B+Tree 사용
-
-#### 2026.10.29
-📝 **SQL Injection과 방어 방법은?** · `데이터베이스`
-- **정의**: 사용자 입력에 SQL 구문을 끼워 넣어 의도하지 않은 쿼리를 실행시키는 공격
-- **방어**: PreparedStatement로 쿼리 구조를 미리 정하고 입력값은 파라미터로 바인딩해 데이터로만 처리
-- **실무**: MyBatis는 ${} 대신 #{}, JPA는 파라미터 바인딩, 입력값 검증과 최소 권한 계정도 함께 적용
-
-#### 2026.10.30
-📝 **BFS와 DFS의 차이는?** · `알고리즘`
-- **BFS**: 가까운 노드부터 넓게 탐색, 큐 사용, 가중치 없는 그래프의 최단 거리에 유리
-- **DFS**: 한 경로를 끝까지 깊게 탐색, 스택이나 재귀 사용, 경로 탐색·백트래킹에 유리
-- **시간 복잡도**: 인접 리스트 기준 둘 다 O(V + E)
-
-#### 2026.10.31
-📝 **퀵 정렬과 병합 정렬의 차이는?** · `알고리즘`
-- **퀵 정렬**: 피벗 기준으로 나눠 정렬, 평균 O(n log n), 최악 O(n²), 추가 메모리가 적고 불안정 정렬
-- **병합 정렬**: 반으로 나눈 뒤 합치며 정렬, 항상 O(n log n), O(n) 추가 메모리, 안정 정렬
-- **자바**: Arrays.sort는 기본형에 Dual-Pivot Quick Sort, 객체에 TimSort 사용
-
----
-
-### 🗓️ 2026년 11월
-
-#### 2026.11.01
-📝 **이진 탐색이란?** · `알고리즘`
-- **정의**: 정렬된 배열에서 중간값과 비교해 탐색 범위를 절반씩 줄여 가는 방법, O(log n)
-- **전제 조건**: 데이터가 정렬되어 있어야 함
-- **주의**: 중간 인덱스는 (low + high) / 2 대신 low + (high - low) / 2로 계산해 오버플로 방지
-
-#### 2026.11.02
-📝 **동적 계획법(DP)이란?** · `알고리즘`
-- **정의**: 큰 문제를 작은 부분 문제로 나누고, 한 번 구한 결과를 저장해 재사용하는 방법
-- **조건**: 최적 부분 구조, 중복되는 부분 문제
-- **방식**: Top-down(재귀 + 메모이제이션), Bottom-up(반복문 + 테이블), 피보나치를 O(2ⁿ)에서 O(n)으로 줄임
-
-#### 2026.11.03
-📝 **추상 클래스와 인터페이스의 차이는?** · `Java`
-- **추상 클래스**: 단일 상속, 필드·생성자를 가질 수 있음, 공통 기능을 물려주는 is-a 관계
-- **인터페이스**: 다중 구현 가능, 상수만 가짐, 자바 8부터 default·static 메서드 지원, 할 수 있는 역할(can-do) 정의
-- **선택 기준**: 공통 상태와 구현을 공유하려면 추상 클래스, 역할과 규약을 정하려면 인터페이스
-
-#### 2026.11.04
-📝 **String, StringBuilder, StringBuffer의 차이는?** · `Java`
-- **String**: 불변 객체라 문자열을 더할 때마다 새 객체 생성
-- **StringBuilder**: 가변 객체, 동기화가 없어 빠름 (단일 스레드)
-- **StringBuffer**: 가변 객체, synchronized로 스레드 안전하지만 상대적으로 느림
-
-#### 2026.11.05
-📹 **No.001 · 프로세스와 스레드의 차이는?** · `운영체제`
-- **프로세스**: 운영체제로부터 자원을 할당받아 실행 중인 프로그램, 각자 독립된 메모리 공간을 가짐
-- **스레드**: 프로세스 안에서 실행되는 흐름의 단위, 코드·데이터·힙은 공유하고 스택만 따로 가짐
-- **멀티스레드 단점**: 같은 자원에 동시 접근하면 데이터가 꼬여 동기화가 필요하고, 한 스레드 오류가 프로세스 전체에 영향을 줌
-
-#### 2026.11.06
-📹 **No.002 · 컨텍스트 스위칭이란?** · `운영체제`
-- **정의**: CPU가 실행 중인 작업의 상태를 저장하고 다음 작업의 상태를 불러와 실행을 전환하는 과정
-- **PCB**: 레지스터, 프로그램 카운터 등 실행 정보를 저장, 전환 중엔 CPU가 일을 못 해 오버헤드 발생
-- **스레드 전환이 더 빠른 이유**: 메모리 공간을 공유해 주소 공간을 바꿀 필요가 없음, 프로세스 전환은 TLB가 비워지고 캐시 효율도 떨어짐
-
-📹 **No.003 · TCP와 UDP의 차이는?** · `네트워크`
-- **TCP**: 3-way handshake로 연결하는 연결 지향형, 시퀀스 번호와 재전송으로 순서·신뢰성 보장, 흐름·혼잡 제어
-- **UDP**: 연결 과정 없는 비연결형, 신뢰성·순서는 보장하지 않지만 헤더가 작고 빠름
-- **UDP 사용처**: 영상 통화, 온라인 게임 같은 실시간 서비스, DNS 조회
-
-#### 2026.11.07
-📹 **No.004 · HTTP와 HTTPS의 차이는?** · `네트워크`
-- **HTTP**: 데이터를 평문으로 전송해 도청·변조·위장 공격에 취약
-- **HTTPS**: HTTP + TLS, 인증서로 서버 신원 검증, 암호화로 기밀성, 무결성 검사로 변조 방지
-- **TLS 핸드셰이크**: Client/Server Hello로 암호 방식 결정 → 인증서 확인 → ECDHE로 같은 비밀값 계산 → 대칭키로 데이터 암호화
-
-#### 2026.11.08
-📹 **No.005 · 주소창에 URL을 입력하면?** · `네트워크`
-- **요청 과정**: URL 해석 → DNS 조회로 IP 획득 → TCP 3-way handshake → (HTTPS면 TLS 핸드셰이크) → HTTP 요청
-- **렌더링**: 응답 HTML을 파싱해 DOM·CSSOM 생성 → 렌더링 후 화면 표시
-- **DNS 동작**: 브라우저·OS 캐시, hosts 파일 확인 → 로컬 DNS → 루트 → TLD → 권한 있는 DNS 순서로 조회 후 캐시
-
-📹 **No.006 · 쿠키와 세션의 차이는?** · `네트워크`
-- **쿠키**: 브라우저에 저장되는 작은 데이터, 요청마다 자동 전송, 민감 정보를 직접 담으면 안 됨
-- **세션**: 사용자 정보는 서버에 저장하고 클라이언트엔 세션 ID만 쿠키로 전달, 사용자가 많을수록 서버 부담
-- **JWT**: 서명된 토큰을 클라이언트가 보관하는 무상태 방식, 확장은 쉽지만 강제 무효화가 어려워 짧은 만료 + 리프레시 토큰 사용
-
-#### 2026.11.09
-📹 **No.007 · REST API란 무엇인가요?** · `네트워크`
-- **정의**: 자원은 URI로, 행위는 HTTP 메서드로 표현하는 아키텍처 스타일 (GET /users/1 조회, DELETE /users/1 삭제)
-- **특징**: 무상태성, 캐시 가능, 일관된 인터페이스
-- **RESTful 설계**: URI는 명사·복수형·소문자, 단어 구분은 하이픈, 계층은 슬래시, 결과는 알맞은 상태 코드(200·201·404)
-
-#### 2026.11.10
-📹 **No.008 · 트랜잭션과 ACID** · `데이터베이스`
-- **트랜잭션**: 하나의 논리적 작업 단위로, 전부 성공하거나 전부 실패해야 하는 연산의 묶음
-- **ACID**: 원자성(전부 반영 또는 전부 취소), 일관성(규칙을 지키는 상태 유지), 격리성(동시 트랜잭션끼리 간섭 없음), 지속성(커밋된 결과는 영구 보존)
-
-#### 2026.11.11
-📹 **No.009 · 인덱스란 무엇인가요?** · `데이터베이스`
-- **정의**: 특정 컬럼의 값과 데이터 위치를 정렬해 따로 저장한 자료구조, 주로 B-Tree 구조로 풀 스캔 없이 바로 탐색
-- **많이 걸면 안 되는 이유**: 추가·수정·삭제마다 인덱스도 갱신해 쓰기가 느려지고 저장 공간 차지
-- **효과 없는 경우**: 성별처럼 값의 종류가 적은 컬럼은 걸러지는 데이터가 적음
-
-📹 **No.010 · 배열 vs 연결 리스트** · `자료구조`
-- **배열**: 메모리에 연속 저장, 조회 O(1), 중간 삽입 O(n)
-- **연결 리스트**: 노드가 값과 다음 노드 주소를 들고 흩어져 저장, 조회 O(n), 위치를 알면 삽입 O(1)
-- **실무**: 조회가 많으면 캐시 효율이 좋은 배열, 자바는 ArrayList 기본, 앞뒤로 자주 넣고 빼면 LinkedList 고려
-
-#### 2026.11.12
-📹 **No.011 · 스택과 큐의 차이는?** · `자료구조`
-- **스택**: 후입선출(LIFO), 함수 호출·되돌리기 기능에 사용
-- **큐**: 선입선출(FIFO), 작업 대기열·BFS에 사용
-- **큐 두 개로 스택 만들기**: 넣기는 첫 번째 큐에, 꺼낼 때는 마지막 하나만 남기고 두 번째 큐로 옮긴 뒤 꺼내고 역할 교체 → 넣기 O(1), 꺼내기 O(n)
-
-📹 **No.012 · 해시 테이블이란 무엇인가요?** · `자료구조`
-- **정의**: 키·값 쌍을 저장하고, 키를 해시 함수에 넣은 결과로 위치를 정해 저장·조회 평균 O(1) (예: 자바 HashMap)
-- **해시 충돌**: 서로 다른 키가 같은 위치로 가는 것
-- **해결**: 체이닝(같은 칸에 연결 리스트로 저장), 개방 주소법(비어 있는 다음 칸에 저장), 자바 HashMap은 체이닝 + 많이 쌓이면 트리로 전환
-
-#### 2026.11.13
-📹 **No.013 · 정규화란 무엇인가요?** · `데이터베이스`
-- **정의**: 데이터 중복을 줄이고 무결성을 지키기 위해 테이블을 의미에 맞게 나누는 과정
-- **이상 현상**: 삽입 이상, 갱신 이상, 삭제 이상
-- **정규형**: 1NF 한 칸에 값 하나, 2NF 기본키 전체에 의존, 3NF 기본키가 아닌 컬럼끼리 의존하지 않게
-- **반정규화**: 조인이 많아 느려질 때 조회 성능을 위해 일부러 중복을 허용, 대신 중복 데이터 동기화 부담
-
-📹 **No.014 · CPU 스케줄링이란 무엇인가요?** · `운영체제`
-- **정의**: 대기 중인 프로세스 중 누구에게 언제, 얼마 동안 CPU를 줄지 운영체제가 정하는 것
-- **대표 방식**: 선입선출(FCFS), 최단 작업 우선(SJF), 라운드 로빈(Round Robin)
-- **비선점형**: 끝나거나 스스로 내려놓을 때까지 사용, 오버헤드는 작지만 긴 작업이 뒤를 막을 수 있음
-- **선점형**: 운영체제가 중간에 CPU를 뺏어 넘김, 응답이 빠르지만 문맥 교환 비용 증가
-
-#### 2026.11.14
-📹 **No.015 · GET과 POST의 차이는?** · `네트워크`
-- **GET**: 조회용, 데이터를 쿼리 스트링에 붙여 전송, 주소에 노출되고 캐시될 수 있음
-- **POST**: 생성·처리 요청용, 데이터를 Body에 담아 전송, 주소에 드러나지 않고 큰 데이터도 가능
-- **멱등성**: 같은 요청을 여러 번 보내도 결과가 같은 성질, GET은 멱등 / POST는 멱등하지 않아 중복 결제 같은 경우를 따로 막아야 함
-
-#### 2026.11.15
-📹 **No.016 · 자료구조에서 힙이란? | 우선순위 큐와의 관계는?** · `자료구조`
-- **힙**: 부모가 항상 자식보다 크거나(최대 힙) 작은(최소 힙) 완전 이진 트리
-- **시간 복잡도**: 최댓값·최솟값은 맨 위라 O(1) 확인, 삽입·삭제는 트리 높이만큼 교환해 O(log n)
-- **우선순위 큐**: 우선순위가 높은 것부터 꺼내는 자료구조, 힙이 가장 많이 쓰는 구현 방법 (자바 PriorityQueue도 힙)
-
-📹 **No.017 · JVM의 구조 | JVM 메모리 영역은 어떻게 나뉘나?** · `Java`
-- **JVM 구조**: 클래스 로더, 런타임 데이터 영역, 실행 엔진(인터프리터·JIT 컴파일러·GC)
-- **스레드 공유 영역**: 메서드 영역(클래스 정보·static 변수), 힙(new로 만든 객체, GC 대상)
-- **스레드별 영역**: 스택(메서드 호출·지역 변수), PC Register, 네이티브 메서드 스택
-- **Metaspace**: 자바 8부터 메서드 영역은 Metaspace로 변경
-
-#### 2026.11.16
-📹 **No.018 · 가비지 컬렉션이란? | Stop-the-world란?** · `Java`
-- **GC**: 힙에서 더 이상 참조되지 않는 객체를 자동으로 찾아 메모리를 회수하는 기능
-- **Mark & Sweep**: GC Root에서 참조를 따라가 살아있는 객체를 표시하고 나머지를 삭제
-- **Young / Old**: 힙을 두 영역으로 나누고, 새 객체가 모이는 Young 영역을 더 자주 정리
-- **Stop-the-world**: GC 실행을 위해 모든 스레드가 멈추는 현상, GC 튜닝은 이 시간을 줄이는 작업 (G1 GC, ZGC)
-
-#### 2026.11.17
-📹 **No.019 · 오버로딩과 오버라이딩의 차이 | static 메서드는 오버라이딩되나?** · `Java`
-- **오버로딩**: 같은 클래스에서 같은 이름, 다른 매개변수로 여러 개 정의, 반환 타입만 다르면 불가, 컴파일 시점 결정
-- **오버라이딩**: 부모 메서드를 자식이 같은 시그니처로 재정의, 실행 시점에 실제 객체 타입으로 결정
-- **static 메서드**: 클래스에 묶여 참조 변수 타입으로 컴파일 시점 결정 → 오버라이딩 안 되고 Method Hiding, @Override 붙이면 컴파일 에러
-
-📹 **No.020 · equals와 hashCode | 둘을 같이 재정의해야 하는 이유는?** · `Java`
-- **equals**: 두 객체가 논리적으로 같은지 비교, Object 기본 구현은 메모리 주소 비교
-- **hashCode**: 객체를 정수 값으로 바꿔 HashMap·HashSet에서 저장 위치를 찾을 때 사용
-- **같이 재정의하는 이유**: equals가 같으면 hashCode도 같아야 하는 규약, equals만 재정의하면 다른 Bucket으로 가서 중복 저장·조회 실패
-
-#### 2026.11.18
-📹 **No.021 · IoC와 DI | 생성자 주입을 권장하는 이유는?** · `Spring`
-- **IoC**: 객체 생성과 생명주기 관리를 개발자가 아닌 Spring Container가 맡는 것 (Bean)
-- **DI**: 의존 객체를 직접 만들지 않고 외부에서 주입받는 IoC 구현 방법, 결합도가 낮아져 교체·테스트가 쉬움
-- **생성자 주입**: final로 불변성 보장, 주입 누락 방지, 스프링 없이 단위 테스트 가능 (필드 주입은 final 불가·테스트 어려움)
-
-#### 2026.11.19
-📝 **@Transactional의 동작 원리 | 같은 클래스 내부 호출에선 왜 안 되나?** · `Spring`
-- **동작 원리**: 스프링 AOP 기반으로 빈 대신 프록시 등록, 프록시가 트랜잭션 시작 → 실제 메서드 실행 → 정상 종료 시 커밋, 런타임 예외 시 롤백
-- **내부 호출 문제**: 같은 클래스 안에서 this로 호출하면 프록시를 거치지 않아 트랜잭션이 적용되지 않음
-- **해결**: 트랜잭션이 필요한 메서드를 별도 클래스(빈)로 분리해 프록시를 통해 호출
-
-#### 2026.11.20
-📝 **스프링 빈의 생명주기와 스코프는?** · `Spring`
-- **생명주기**: 컨테이너 생성 → 빈 생성 → 의존성 주입 → 초기화 콜백(@PostConstruct) → 사용 → 소멸 전 콜백(@PreDestroy) → 종료
-- **스코프**: singleton(기본, 컨테이너당 하나), prototype(요청마다 새로 생성), 웹 스코프(request, session)
-- **주의**: prototype 빈은 생성과 주입까지만 컨테이너가 관리해서 소멸 콜백이 호출되지 않음
-
-#### 2026.11.21
-📝 **Filter와 Interceptor의 차이는?** · `Spring`
-- **Filter**: 서블릿 컨테이너 레벨에서 DispatcherServlet 전에 동작, 인코딩·보안(Spring Security) 처리
-- **Interceptor**: 스프링 MVC 레벨에서 DispatcherServlet 이후 컨트롤러 전후에 동작 (preHandle, postHandle, afterCompletion)
-- **선택 기준**: 스프링 빈과 핸들러 정보를 활용한 인증 체크·로깅은 Interceptor, 요청 자체를 다루는 공통 처리는 Filter
-
-#### 2026.11.22
-📝 **N+1 문제란?** · `JPA`
-- **정의**: 엔티티 목록을 1번 조회한 뒤, 연관된 엔티티를 가져오느라 N번의 추가 쿼리가 나가는 문제
-- **원인**: 지연 로딩이어도 연관 엔티티에 접근하는 순간 발생할 수 있음
-- **해결**: fetch join, @EntityGraph, @BatchSize(또는 default_batch_fetch_size)로 IN 쿼리 묶기
-
-#### 2026.11.23
-📝 **영속성 컨텍스트란?** · `JPA`
-- **정의**: 엔티티를 저장하고 관리하는 환경, EntityManager를 통해 접근
-- **1차 캐시·쓰기 지연**: 같은 엔티티의 동일성 보장, 커밋 시점에 SQL을 한 번에 전송
-- **변경 감지(Dirty Checking)**: 엔티티 값만 바꾸면 커밋 시 자동으로 UPDATE, 지연 로딩 지원
-
-#### 2026.11.24
-📝 **Checked Exception과 Unchecked Exception의 차이는?** · `Java`
-- **Checked**: RuntimeException을 제외한 Exception 하위, 컴파일러가 예외 처리를 강제 (IOException 등)
-- **Unchecked**: RuntimeException 하위, 처리를 강제하지 않음 (NullPointerException, IllegalArgumentException 등)
-- **트랜잭션**: 스프링 @Transactional은 기본적으로 Unchecked 예외에서만 롤백
-
-#### 2026.11.25
-📝 **제네릭이란?** · `Java`
-- **정의**: 클래스나 메서드에서 사용할 타입을 컴파일 시점에 지정하는 기능
-- **장점**: 타입 안정성을 높이고 형변환 코드를 없앰
-- **타입 소거·와일드카드**: 런타임에는 타입 정보가 지워짐, 와일드카드는 ? extends(읽기) / ? super(쓰기)
-
-#### 2026.11.26
-📝 **synchronized와 volatile의 차이는?** · `Java`
-- **synchronized**: 한 번에 하나의 스레드만 실행하게 하는 상호 배제 + 가시성 보장
-- **volatile**: 변수를 메인 메모리에서 읽고 써 가시성만 보장, 원자성은 보장하지 않음 (count++ 불가)
-- **대안**: 단순 카운터 같은 원자적 연산은 AtomicInteger(CAS) 사용
-
-#### 2026.11.27
-📝 **Call by Value와 Call by Reference란?** · `Java`
-- **자바**: 항상 Call by Value
-- **참조 타입**: 참조값(주소)을 복사해서 전달
-- **결과**: 메서드 안에서 객체 내부 값을 바꾸면 원본에 반영되지만, 매개변수에 새 객체를 할당해도 원본은 바뀌지 않음
-
-#### 2026.11.28
-📝 **캐시와 Redis 캐싱 전략은?** · `백엔드`
-- **캐시**: 자주 쓰는 데이터를 빠른 저장소에 두어 DB 부하와 응답 시간을 줄이는 것, Redis는 인메모리 Key-Value 저장소
-- **Cache-Aside**: 캐시를 먼저 조회하고, 없으면 DB에서 읽어 캐시에 저장
-- **쓰기 전략**: Write-Through(캐시와 DB에 동시 쓰기), Write-Back(캐시에 먼저 쓰고 나중에 DB 반영), TTL로 만료 관리, DB와의 불일치 주의
-
-#### 2026.11.29
-📝 **동시성과 병렬성의 차이는?** · `운영체제`
-- **동시성**: 하나의 코어가 여러 작업을 빠르게 번갈아 실행해 동시에 실행되는 것처럼 보이게 하는 것 (논리적)
-- **병렬성**: 여러 코어가 여러 작업을 실제로 동시에 실행하는 것 (물리적)
-- **관계**: 멀티코어 환경에서는 동시성과 병렬성이 함께 일어남
-
-#### 2026.11.30
-📝 **Spring MVC 요청 처리 흐름은?** · `Spring`
-- **진입**: 요청 → Filter → DispatcherServlet → HandlerMapping으로 컨트롤러 탐색
-- **실행**: HandlerAdapter가 컨트롤러 실행 (전후로 Interceptor 동작)
-- **응답**: @ResponseBody면 HttpMessageConverter로 JSON 변환, 뷰를 쓰면 ViewResolver로 뷰를 찾아 응답
-
----
-
-### 🗓️ 2026년 12월
-
-#### 2026.12.01
-📹 **No.022 · AOP란? | 스프링 AOP는 어떻게 동작하나(프록시)?** · `Spring`
-- **AOP**: 로깅·트랜잭션·보안 같은 공통 기능(횡단 관심사)을 핵심 로직에서 분리해 한 곳에서 관리하는 방식
-- **핵심 용어**: Aspect(공통 기능 모듈), Advice(실행할 부가 기능), Pointcut(적용 대상 규칙)
-- **동작**: 스프링이 Bean 대신 Proxy를 등록 → 호출 시 Proxy가 먼저 받아 Advice 실행 → 실제 메서드 호출
-- **Proxy 종류**: 인터페이스가 있으면 JDK Dynamic Proxy, 없으면 CGLIB (Spring Boot 기본은 CGLIB), final 클래스·메서드엔 적용 안 됨
+# <img src="https://api.iconify.design/lucide/book-open-text.svg?color=%239B795F" width="30" height="30" alt="" /> 1day-1CS · 매일 한 문제
+
+백엔드 개발자 면접을 준비하며, 매일 공부한 질문과 답을 적습니다. 2026년 11월 5일부터는 공부한 내용을 면접관과 지원자가 대화하는 릴스로도 만들고 있습니다.
+
+운영체제 · 네트워크 · 데이터베이스 · 자료구조와 알고리즘 · Java · Spring/JPA · 백엔드 실무
+
+<a href="https://www.instagram.com/dci.jdev/"><img src="https://api.iconify.design/simple-icons/instagram.svg?color=%23B75478" width="18" height="18" alt="" /> 인스타그램에서 면접 릴스 보기</a>
+
+[12월 기록](#log-2026-12) · [11월 기록](#log-2026-11) · [10월 기록](#log-2026-10)
+
+질문을 누르면 답이 펼쳐집니다.
+
+<a id="log-2026-12"></a>
+
+## 2026년 12월
+
+<details open>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>중복 결제를 어떻게 막을까요?</strong> <sub> · 12.01 · API 설계 · 릴스 No.023</sub></summary>
+
+- **멱등성 키**　결제 버튼을 두 번 누르거나 응답을 받지 못해 재시도해도, 같은 결제 시도에는 같은 키를 보낸다. 서버는 이미 승인이 끝난 결제라면 저장해 둔 결과를 돌려준다.
+- **꼬리질문 · 같은 키로 두 요청이 동시에 오면요?**　두 요청이 모두 ‘아직 처리 전’으로 읽을 수 있다. DB에 키를 등록할 때 고유 제약을 걸어 먼저 등록한 요청만 결제를 진행하고, 뒤따른 요청에는 처리 상태나 기존 결과를 알려준다.
+- **결제사 재시도**　결제사가 승인한 뒤 응답만 끊길 수도 있다. 이때도 결제사가 지원하는 멱등성 키를 처음 승인 요청과 동일하게 보낸다.
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>AOP란? · 스프링 AOP는 어떻게 동작하나(프록시)?</strong> <sub> · 12.01 · Spring · 릴스 No.022</sub></summary>
+
+- **AOP**　로깅·트랜잭션·보안 같은 공통 기능(횡단 관심사)을 핵심 로직에서 분리해 한 곳에서 관리하는 방식
+- **핵심 용어**　Aspect(공통 기능 모듈), Advice(실행할 부가 기능), Pointcut(적용 대상 규칙)
+- **동작**　스프링이 Bean 대신 Proxy를 등록 → 호출 시 Proxy가 먼저 받아 Advice 실행 → 실제 메서드 호출
+- **Proxy 종류**　인터페이스가 있으면 JDK Dynamic Proxy, 없으면 CGLIB (Spring Boot 기본은 CGLIB), final 클래스·메서드엔 적용 안 됨
+
+</details>
+
+<a id="log-2026-11"></a>
+
+## 2026년 11월
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Spring MVC 요청 처리 흐름은?</strong> <sub> · 11.30 · Spring · 학습 노트</sub></summary>
+
+- **진입**　요청 → Filter → DispatcherServlet → HandlerMapping으로 컨트롤러 탐색
+- **실행**　HandlerAdapter가 컨트롤러 실행 (전후로 Interceptor 동작)
+- **응답**　@ResponseBody면 HttpMessageConverter로 JSON 변환, 뷰를 쓰면 ViewResolver로 뷰를 찾아 응답
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>동시성과 병렬성의 차이는?</strong> <sub> · 11.29 · 운영체제 · 학습 노트</sub></summary>
+
+- **동시성**　하나의 코어가 여러 작업을 빠르게 번갈아 실행해 동시에 실행되는 것처럼 보이게 하는 것 (논리적)
+- **병렬성**　여러 코어가 여러 작업을 실제로 동시에 실행하는 것 (물리적)
+- **관계**　멀티코어 환경에서는 동시성과 병렬성이 함께 일어남
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>캐시와 Redis 캐싱 전략은?</strong> <sub> · 11.28 · 백엔드 · 학습 노트</sub></summary>
+
+- **캐시**　자주 쓰는 데이터를 빠른 저장소에 두어 DB 부하와 응답 시간을 줄이는 것, Redis는 인메모리 Key-Value 저장소
+- **Cache-Aside**　캐시를 먼저 조회하고, 없으면 DB에서 읽어 캐시에 저장
+- **쓰기 전략**　Write-Through(캐시와 DB에 동시 쓰기), Write-Back(캐시에 먼저 쓰고 나중에 DB 반영), TTL로 만료 관리, DB와의 불일치 주의
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Call by Value와 Call by Reference란?</strong> <sub> · 11.27 · Java · 학습 노트</sub></summary>
+
+- **자바**　항상 Call by Value
+- **참조 타입**　참조값(주소)을 복사해서 전달
+- **결과**　메서드 안에서 객체 내부 값을 바꾸면 원본에 반영되지만, 매개변수에 새 객체를 할당해도 원본은 바뀌지 않음
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>synchronized와 volatile의 차이는?</strong> <sub> · 11.26 · Java · 학습 노트</sub></summary>
+
+- **synchronized**　한 번에 하나의 스레드만 실행하게 하는 상호 배제 + 가시성 보장
+- **volatile**　변수를 메인 메모리에서 읽고 써 가시성만 보장, 원자성은 보장하지 않음 (count++ 불가)
+- **대안**　단순 카운터 같은 원자적 연산은 AtomicInteger(CAS) 사용
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>제네릭이란?</strong> <sub> · 11.25 · Java · 학습 노트</sub></summary>
+
+- **정의**　클래스나 메서드에서 사용할 타입을 컴파일 시점에 지정하는 기능
+- **장점**　타입 안정성을 높이고 형변환 코드를 없앰
+- **타입 소거·와일드카드**　런타임에는 타입 정보가 지워짐, 와일드카드는 ? extends(읽기) / ? super(쓰기)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Checked Exception과 Unchecked Exception의 차이는?</strong> <sub> · 11.24 · Java · 학습 노트</sub></summary>
+
+- **Checked**　RuntimeException을 제외한 Exception 하위, 컴파일러가 예외 처리를 강제 (IOException 등)
+- **Unchecked**　RuntimeException 하위, 처리를 강제하지 않음 (NullPointerException, IllegalArgumentException 등)
+- **트랜잭션**　스프링 @Transactional은 기본적으로 Unchecked 예외에서만 롤백
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>영속성 컨텍스트란?</strong> <sub> · 11.23 · JPA · 학습 노트</sub></summary>
+
+- **정의**　엔티티를 저장하고 관리하는 환경, EntityManager를 통해 접근
+- **1차 캐시·쓰기 지연**　같은 엔티티의 동일성 보장, 커밋 시점에 SQL을 한 번에 전송
+- **변경 감지(Dirty Checking)**　엔티티 값만 바꾸면 커밋 시 자동으로 UPDATE, 지연 로딩 지원
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>N+1 문제란?</strong> <sub> · 11.22 · JPA · 학습 노트</sub></summary>
+
+- **정의**　엔티티 목록을 1번 조회한 뒤, 연관된 엔티티를 가져오느라 N번의 추가 쿼리가 나가는 문제
+- **원인**　지연 로딩이어도 연관 엔티티에 접근하는 순간 발생할 수 있음
+- **해결**　fetch join, @EntityGraph, @BatchSize(또는 default_batch_fetch_size)로 IN 쿼리 묶기
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Filter와 Interceptor의 차이는?</strong> <sub> · 11.21 · Spring · 학습 노트</sub></summary>
+
+- **Filter**　서블릿 컨테이너 레벨에서 DispatcherServlet 전에 동작, 인코딩·보안(Spring Security) 처리
+- **Interceptor**　스프링 MVC 레벨에서 DispatcherServlet 이후 컨트롤러 전후에 동작 (preHandle, postHandle, afterCompletion)
+- **선택 기준**　스프링 빈과 핸들러 정보를 활용한 인증 체크·로깅은 Interceptor, 요청 자체를 다루는 공통 처리는 Filter
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>스프링 빈의 생명주기와 스코프는?</strong> <sub> · 11.20 · Spring · 학습 노트</sub></summary>
+
+- **생명주기**　컨테이너 생성 → 빈 생성 → 의존성 주입 → 초기화 콜백(@PostConstruct) → 사용 → 소멸 전 콜백(@PreDestroy) → 종료
+- **스코프**　singleton(기본, 컨테이너당 하나), prototype(요청마다 새로 생성), 웹 스코프(request, session)
+- **주의**　prototype 빈은 생성과 주입까지만 컨테이너가 관리해서 소멸 콜백이 호출되지 않음
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>@Transactional의 동작 원리 · 같은 클래스 내부 호출에선 왜 안 되나?</strong> <sub> · 11.19 · Spring · 학습 노트</sub></summary>
+
+- **동작 원리**　스프링 AOP 기반으로 빈 대신 프록시 등록, 프록시가 트랜잭션 시작 → 실제 메서드 실행 → 정상 종료 시 커밋, 런타임 예외 시 롤백
+- **내부 호출 문제**　같은 클래스 안에서 this로 호출하면 프록시를 거치지 않아 트랜잭션이 적용되지 않음
+- **해결**　트랜잭션이 필요한 메서드를 별도 클래스(빈)로 분리해 프록시를 통해 호출
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>IoC와 DI · 생성자 주입을 권장하는 이유는?</strong> <sub> · 11.18 · Spring · 릴스 No.021</sub></summary>
+
+- **IoC**　객체 생성과 생명주기 관리를 개발자가 아닌 Spring Container가 맡는 것 (Bean)
+- **DI**　의존 객체를 직접 만들지 않고 외부에서 주입받는 IoC 구현 방법, 결합도가 낮아져 교체·테스트가 쉬움
+- **생성자 주입**　final로 불변성 보장, 주입 누락 방지, 스프링 없이 단위 테스트 가능 (필드 주입은 final 불가·테스트 어려움)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>equals와 hashCode · 둘을 같이 재정의해야 하는 이유는?</strong> <sub> · 11.17 · Java · 릴스 No.020</sub></summary>
+
+- **equals**　두 객체가 논리적으로 같은지 비교, Object 기본 구현은 메모리 주소 비교
+- **hashCode**　객체를 정수 값으로 바꿔 HashMap·HashSet에서 저장 위치를 찾을 때 사용
+- **같이 재정의하는 이유**　equals가 같으면 hashCode도 같아야 하는 규약, equals만 재정의하면 다른 Bucket으로 가서 중복 저장·조회 실패
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>오버로딩과 오버라이딩의 차이 · static 메서드는 오버라이딩되나?</strong> <sub> · 11.17 · Java · 릴스 No.019</sub></summary>
+
+- **오버로딩**　같은 클래스에서 같은 이름, 다른 매개변수로 여러 개 정의, 반환 타입만 다르면 불가, 컴파일 시점 결정
+- **오버라이딩**　부모 메서드를 자식이 같은 시그니처로 재정의, 실행 시점에 실제 객체 타입으로 결정
+- **static 메서드**　클래스에 묶여 참조 변수 타입으로 컴파일 시점 결정 → 오버라이딩 안 되고 Method Hiding, @Override 붙이면 컴파일 에러
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>가비지 컬렉션이란? · Stop-the-world란?</strong> <sub> · 11.16 · Java · 릴스 No.018</sub></summary>
+
+- **GC**　힙에서 더 이상 참조되지 않는 객체를 자동으로 찾아 메모리를 회수하는 기능
+- **Mark & Sweep**　GC Root에서 참조를 따라가 살아있는 객체를 표시하고 나머지를 삭제
+- **Young / Old**　힙을 두 영역으로 나누고, 새 객체가 모이는 Young 영역을 더 자주 정리
+- **Stop-the-world**　GC 실행을 위해 모든 스레드가 멈추는 현상, GC 튜닝은 이 시간을 줄이는 작업 (G1 GC, ZGC)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>JVM의 구조 · JVM 메모리 영역은 어떻게 나뉘나?</strong> <sub> · 11.15 · Java · 릴스 No.017</sub></summary>
+
+- **JVM 구조**　클래스 로더, 런타임 데이터 영역, 실행 엔진(인터프리터·JIT 컴파일러·GC)
+- **스레드 공유 영역**　메서드 영역(클래스 정보·static 변수), 힙(new로 만든 객체, GC 대상)
+- **스레드별 영역**　스택(메서드 호출·지역 변수), PC Register, 네이티브 메서드 스택
+- **Metaspace**　자바 8부터 메서드 영역은 Metaspace로 변경
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>자료구조에서 힙이란? · 우선순위 큐와의 관계는?</strong> <sub> · 11.15 · 자료구조 · 릴스 No.016</sub></summary>
+
+- **힙**　부모가 항상 자식보다 크거나(최대 힙) 작은(최소 힙) 완전 이진 트리
+- **시간 복잡도**　최댓값·최솟값은 맨 위라 O(1) 확인, 삽입·삭제는 트리 높이만큼 교환해 O(log n)
+- **우선순위 큐**　우선순위가 높은 것부터 꺼내는 자료구조, 힙이 가장 많이 쓰는 구현 방법 (자바 PriorityQueue도 힙)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>GET과 POST의 차이는?</strong> <sub> · 11.14 · 네트워크 · 릴스 No.015</sub></summary>
+
+- **GET**　조회용, 데이터를 쿼리 스트링에 붙여 전송, 주소에 노출되고 캐시될 수 있음
+- **POST**　생성·처리 요청용, 데이터를 Body에 담아 전송, 주소에 드러나지 않고 큰 데이터도 가능
+- **멱등성**　같은 요청을 여러 번 보내도 결과가 같은 성질, GET은 멱등 / POST는 멱등하지 않아 중복 결제 같은 경우를 따로 막아야 함
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>CPU 스케줄링이란 무엇인가요?</strong> <sub> · 11.13 · 운영체제 · 릴스 No.014</sub></summary>
+
+- **정의**　대기 중인 프로세스 중 누구에게 언제, 얼마 동안 CPU를 줄지 운영체제가 정하는 것
+- **대표 방식**　선입선출(FCFS), 최단 작업 우선(SJF), 라운드 로빈(Round Robin)
+- **비선점형**　끝나거나 스스로 내려놓을 때까지 사용, 오버헤드는 작지만 긴 작업이 뒤를 막을 수 있음
+- **선점형**　운영체제가 중간에 CPU를 뺏어 넘김, 응답이 빠르지만 문맥 교환 비용 증가
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>정규화란 무엇인가요?</strong> <sub> · 11.13 · 데이터베이스 · 릴스 No.013</sub></summary>
+
+- **정의**　데이터 중복을 줄이고 무결성을 지키기 위해 테이블을 의미에 맞게 나누는 과정
+- **이상 현상**　삽입 이상, 갱신 이상, 삭제 이상
+- **정규형**　1NF 한 칸에 값 하나, 2NF 기본키 전체에 의존, 3NF 기본키가 아닌 컬럼끼리 의존하지 않게
+- **반정규화**　조인이 많아 느려질 때 조회 성능을 위해 일부러 중복을 허용, 대신 중복 데이터 동기화 부담
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>해시 테이블이란 무엇인가요?</strong> <sub> · 11.12 · 자료구조 · 릴스 No.012</sub></summary>
+
+- **정의**　키·값 쌍을 저장하고, 키를 해시 함수에 넣은 결과로 위치를 정해 저장·조회 평균 O(1) (예: 자바 HashMap)
+- **해시 충돌**　서로 다른 키가 같은 위치로 가는 것
+- **해결**　체이닝(같은 칸에 연결 리스트로 저장), 개방 주소법(비어 있는 다음 칸에 저장), 자바 HashMap은 체이닝 + 많이 쌓이면 트리로 전환
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>스택과 큐의 차이는?</strong> <sub> · 11.12 · 자료구조 · 릴스 No.011</sub></summary>
+
+- **스택**　후입선출(LIFO), 함수 호출·되돌리기 기능에 사용
+- **큐**　선입선출(FIFO), 작업 대기열·BFS에 사용
+- **큐 두 개로 스택 만들기**　넣기는 첫 번째 큐에, 꺼낼 때는 마지막 하나만 남기고 두 번째 큐로 옮긴 뒤 꺼내고 역할 교체 → 넣기 O(1), 꺼내기 O(n)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>배열 vs 연결 리스트</strong> <sub> · 11.11 · 자료구조 · 릴스 No.010</sub></summary>
+
+- **배열**　메모리에 연속 저장, 조회 O(1), 중간 삽입 O(n)
+- **연결 리스트**　노드가 값과 다음 노드 주소를 들고 흩어져 저장, 조회 O(n), 위치를 알면 삽입 O(1)
+- **실무**　조회가 많으면 캐시 효율이 좋은 배열, 자바는 ArrayList 기본, 앞뒤로 자주 넣고 빼면 LinkedList 고려
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>인덱스란 무엇인가요?</strong> <sub> · 11.11 · 데이터베이스 · 릴스 No.009</sub></summary>
+
+- **정의**　특정 컬럼의 값과 데이터 위치를 정렬해 따로 저장한 자료구조, 주로 B-Tree 구조로 풀 스캔 없이 바로 탐색
+- **많이 걸면 안 되는 이유**　추가·수정·삭제마다 인덱스도 갱신해 쓰기가 느려지고 저장 공간 차지
+- **효과 없는 경우**　성별처럼 값의 종류가 적은 컬럼은 걸러지는 데이터가 적음
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>트랜잭션과 ACID</strong> <sub> · 11.10 · 데이터베이스 · 릴스 No.008</sub></summary>
+
+- **트랜잭션**　하나의 논리적 작업 단위로, 전부 성공하거나 전부 실패해야 하는 연산의 묶음
+- **ACID**　원자성(전부 반영 또는 전부 취소), 일관성(규칙을 지키는 상태 유지), 격리성(동시 트랜잭션끼리 간섭 없음), 지속성(커밋된 결과는 영구 보존)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>REST API란 무엇인가요?</strong> <sub> · 11.09 · 네트워크 · 릴스 No.007</sub></summary>
+
+- **정의**　자원은 URI로, 행위는 HTTP 메서드로 표현하는 아키텍처 스타일 (GET /users/1 조회, DELETE /users/1 삭제)
+- **특징**　무상태성, 캐시 가능, 일관된 인터페이스
+- **RESTful 설계**　URI는 명사·복수형·소문자, 단어 구분은 하이픈, 계층은 슬래시, 결과는 알맞은 상태 코드(200·201·404)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>쿠키와 세션의 차이는?</strong> <sub> · 11.08 · 네트워크 · 릴스 No.006</sub></summary>
+
+- **쿠키**　브라우저에 저장되는 작은 데이터, 요청마다 자동 전송, 민감 정보를 직접 담으면 안 됨
+- **세션**　사용자 정보는 서버에 저장하고 클라이언트엔 세션 ID만 쿠키로 전달, 사용자가 많을수록 서버 부담
+- **JWT**　서명된 토큰을 클라이언트가 보관하는 무상태 방식, 확장은 쉽지만 강제 무효화가 어려워 짧은 만료 + 리프레시 토큰 사용
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>주소창에 URL을 입력하면?</strong> <sub> · 11.08 · 네트워크 · 릴스 No.005</sub></summary>
+
+- **요청 과정**　URL 해석 → DNS 조회로 IP 획득 → TCP 3-way handshake → (HTTPS면 TLS 핸드셰이크) → HTTP 요청
+- **렌더링**　응답 HTML을 파싱해 DOM·CSSOM 생성 → 렌더링 후 화면 표시
+- **DNS 동작**　브라우저·OS 캐시, hosts 파일 확인 → 로컬 DNS → 루트 → TLD → 권한 있는 DNS 순서로 조회 후 캐시
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>HTTP와 HTTPS의 차이는?</strong> <sub> · 11.07 · 네트워크 · 릴스 No.004</sub></summary>
+
+- **HTTP**　데이터를 평문으로 전송해 도청·변조·위장 공격에 취약
+- **HTTPS**　HTTP + TLS, 인증서로 서버 신원 검증, 암호화로 기밀성, 무결성 검사로 변조 방지
+- **TLS 핸드셰이크**　Client/Server Hello로 암호 방식 결정 → 인증서 확인 → ECDHE로 같은 비밀값 계산 → 대칭키로 데이터 암호화
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>TCP와 UDP의 차이는?</strong> <sub> · 11.06 · 네트워크 · 릴스 No.003</sub></summary>
+
+- **TCP**　3-way handshake로 연결하는 연결 지향형, 시퀀스 번호와 재전송으로 순서·신뢰성 보장, 흐름·혼잡 제어
+- **UDP**　연결 과정 없는 비연결형, 신뢰성·순서는 보장하지 않지만 헤더가 작고 빠름
+- **UDP 사용처**　영상 통화, 온라인 게임 같은 실시간 서비스, DNS 조회
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>컨텍스트 스위칭이란?</strong> <sub> · 11.06 · 운영체제 · 릴스 No.002</sub></summary>
+
+- **정의**　CPU가 실행 중인 작업의 상태를 저장하고 다음 작업의 상태를 불러와 실행을 전환하는 과정
+- **PCB**　레지스터, 프로그램 카운터 등 실행 정보를 저장, 전환 중엔 CPU가 일을 못 해 오버헤드 발생
+- **스레드 전환이 더 빠른 이유**　메모리 공간을 공유해 주소 공간을 바꿀 필요가 없음, 프로세스 전환은 TLB가 비워지고 캐시 효율도 떨어짐
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>프로세스와 스레드의 차이는?</strong> <sub> · 11.05 · 운영체제 · 릴스 No.001</sub></summary>
+
+- **프로세스**　운영체제로부터 자원을 할당받아 실행 중인 프로그램, 각자 독립된 메모리 공간을 가짐
+- **스레드**　프로세스 안에서 실행되는 흐름의 단위, 코드·데이터·힙은 공유하고 스택만 따로 가짐
+- **멀티스레드 단점**　같은 자원에 동시 접근하면 데이터가 꼬여 동기화가 필요하고, 한 스레드 오류가 프로세스 전체에 영향을 줌
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>String, StringBuilder, StringBuffer의 차이는?</strong> <sub> · 11.04 · Java · 학습 노트</sub></summary>
+
+- **String**　불변 객체라 문자열을 더할 때마다 새 객체 생성
+- **StringBuilder**　가변 객체, 동기화가 없어 빠름 (단일 스레드)
+- **StringBuffer**　가변 객체, synchronized로 스레드 안전하지만 상대적으로 느림
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>추상 클래스와 인터페이스의 차이는?</strong> <sub> · 11.03 · Java · 학습 노트</sub></summary>
+
+- **추상 클래스**　단일 상속, 필드·생성자를 가질 수 있음, 공통 기능을 물려주는 is-a 관계
+- **인터페이스**　다중 구현 가능, 상수만 가짐, 자바 8부터 default·static 메서드 지원, 할 수 있는 역할(can-do) 정의
+- **선택 기준**　공통 상태와 구현을 공유하려면 추상 클래스, 역할과 규약을 정하려면 인터페이스
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>동적 계획법(DP)이란?</strong> <sub> · 11.02 · 알고리즘 · 학습 노트</sub></summary>
+
+- **정의**　큰 문제를 작은 부분 문제로 나누고, 한 번 구한 결과를 저장해 재사용하는 방법
+- **조건**　최적 부분 구조, 중복되는 부분 문제
+- **방식**　Top-down(재귀 + 메모이제이션), Bottom-up(반복문 + 테이블), 피보나치를 O(2ⁿ)에서 O(n)으로 줄임
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>이진 탐색이란?</strong> <sub> · 11.01 · 알고리즘 · 학습 노트</sub></summary>
+
+- **정의**　정렬된 배열에서 중간값과 비교해 탐색 범위를 절반씩 줄여 가는 방법, O(log n)
+- **전제 조건**　데이터가 정렬되어 있어야 함
+- **주의**　중간 인덱스는 (low + high) / 2 대신 low + (high - low) / 2로 계산해 오버플로 방지
+
+</details>
+
+<a id="log-2026-10"></a>
+
+## 2026년 10월
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>퀵 정렬과 병합 정렬의 차이는?</strong> <sub> · 10.31 · 알고리즘 · 학습 노트</sub></summary>
+
+- **퀵 정렬**　피벗 기준으로 나눠 정렬, 평균 O(n log n), 최악 O(n²), 추가 메모리가 적고 불안정 정렬
+- **병합 정렬**　반으로 나눈 뒤 합치며 정렬, 항상 O(n log n), O(n) 추가 메모리, 안정 정렬
+- **자바**　Arrays.sort는 기본형에 Dual-Pivot Quick Sort, 객체에 TimSort 사용
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>BFS와 DFS의 차이는?</strong> <sub> · 10.30 · 알고리즘 · 학습 노트</sub></summary>
+
+- **BFS**　가까운 노드부터 넓게 탐색, 큐 사용, 가중치 없는 그래프의 최단 거리에 유리
+- **DFS**　한 경로를 끝까지 깊게 탐색, 스택이나 재귀 사용, 경로 탐색·백트래킹에 유리
+- **시간 복잡도**　인접 리스트 기준 둘 다 O(V + E)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>SQL Injection과 방어 방법은?</strong> <sub> · 10.29 · 데이터베이스 · 학습 노트</sub></summary>
+
+- **정의**　사용자 입력에 SQL 구문을 끼워 넣어 의도하지 않은 쿼리를 실행시키는 공격
+- **방어**　PreparedStatement로 쿼리 구조를 미리 정하고 입력값은 파라미터로 바인딩해 데이터로만 처리
+- **실무**　MyBatis는 ${} 대신 #{}, JPA는 파라미터 바인딩, 입력값 검증과 최소 권한 계정도 함께 적용
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>B-Tree와 B+Tree의 차이는?</strong> <sub> · 10.28 · 데이터베이스 · 학습 노트</sub></summary>
+
+- **B-Tree**　모든 노드에 키와 데이터를 저장
+- **B+Tree**　데이터는 리프 노드에만 저장하고, 리프 노드끼리 연결 리스트로 이어짐
+- **활용**　B+Tree는 범위 검색과 순차 탐색에 유리, MySQL InnoDB 인덱스가 B+Tree 사용
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>낙관적 락과 비관적 락의 차이는?</strong> <sub> · 10.27 · 데이터베이스 · 학습 노트</sub></summary>
+
+- **비관적 락**　충돌이 날 거라고 보고 먼저 락을 검 (SELECT ... FOR UPDATE), 충돌이 잦을 때 유리
+- **낙관적 락**　충돌이 드물다고 보고 버전 컬럼으로 수정 시점에 충돌 확인, 실패하면 재시도
+- **JPA**　@Version으로 낙관적 락, @Lock(PESSIMISTIC_WRITE)로 비관적 락
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>SQL과 NoSQL의 차이는?</strong> <sub> · 10.26 · 데이터베이스 · 학습 노트</sub></summary>
+
+- **SQL(RDB)**　고정된 스키마, 테이블 간 관계, ACID 보장, 주로 수직 확장
+- **NoSQL**　유연한 스키마, 수평 확장에 유리, 일관성보다 가용성을 택하는 경우가 많음
+- **NoSQL 종류**　Key-Value(Redis), Document(MongoDB), Column(Cassandra), Graph(Neo4j)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>조인의 종류는?</strong> <sub> · 10.25 · 데이터베이스 · 학습 노트</sub></summary>
+
+- **INNER JOIN**　양쪽 테이블에 모두 일치하는 행만
+- **OUTER JOIN**　LEFT/RIGHT는 한쪽 테이블 전부 + 다른 쪽 일치하는 행(없으면 NULL), FULL은 양쪽 전부
+- **기타**　CROSS JOIN(모든 조합), SELF JOIN(자기 자신과 조인)
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>트랜잭션 격리 수준이란?</strong> <sub> · 10.24 · 데이터베이스 · 학습 노트</sub></summary>
+
+- **정의**　동시에 실행되는 트랜잭션끼리 서로의 변경을 얼마나 볼 수 있는지 정한 단계
+- **단계**　READ UNCOMMITTED(Dirty Read) → READ COMMITTED(Non-Repeatable Read) → REPEATABLE READ(Phantom Read 가능) → SERIALIZABLE
+- **트레이드오프**　높을수록 정합성은 좋아지고 동시 처리 성능은 떨어짐, MySQL InnoDB 기본은 REPEATABLE READ
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>HTTP/1.1, HTTP/2, HTTP/3의 차이는?</strong> <sub> · 10.23 · 네트워크 · 학습 노트</sub></summary>
+
+- **HTTP/1.1**　Keep-Alive로 연결 재사용, 앞 요청이 막히면 뒤가 기다리는 HOL Blocking 문제
+- **HTTP/2**　하나의 연결에서 여러 요청을 동시에 처리하는 멀티플렉싱, 헤더 압축, 바이너리 프레이밍
+- **HTTP/3**　UDP 기반 QUIC으로 TCP 계층의 HOL Blocking 해결, 연결 수립도 빠름
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>로드 밸런싱이란?</strong> <sub> · 10.22 · 네트워크 · 학습 노트</sub></summary>
+
+- **정의**　들어오는 트래픽을 여러 서버에 나눠 부하를 분산하고 장애에 대비하는 것
+- **L4 vs L7**　L4는 IP·포트 기반 분산, L7은 URL·헤더·쿠키 등 요청 내용 기반 분산
+- **분산 방식**　라운드 로빈, 최소 연결, IP 해시
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>CORS란?</strong> <sub> · 10.21 · 네트워크 · 학습 노트</sub></summary>
+
+- **동일 출처 정책**　브라우저는 프로토콜·호스트·포트가 다른 출처의 응답 접근을 막음
+- **CORS**　서버가 Access-Control-Allow-Origin 등의 헤더로 다른 출처의 요청을 허용하는 방식
+- **Preflight**　단순 요청이 아니면 브라우저가 OPTIONS 요청을 먼저 보내 허용 여부를 확인
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>HTTP 상태 코드는?</strong> <sub> · 10.20 · 네트워크 · 학습 노트</sub></summary>
+
+- **2xx·3xx**　성공(200 OK, 201 Created, 204 No Content), 리다이렉트(301, 302, 304)
+- **4xx·5xx**　클라이언트 오류(400, 401, 403, 404, 409), 서버 오류(500, 502, 503)
+- **401 vs 403**　401은 인증 안 됨(로그인 필요), 403은 인증은 됐지만 권한 없음
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>3-way handshake와 4-way handshake란?</strong> <sub> · 10.19 · 네트워크 · 학습 노트</sub></summary>
+
+- **3-way**　SYN → SYN+ACK → ACK로 양쪽이 통신 준비가 됐음을 확인하고 연결 수립
+- **4-way**　FIN → ACK → FIN → ACK로 양쪽이 각자 데이터 전송을 끝내고 연결 종료
+- **TIME_WAIT**　늦게 도착하는 패킷 처리와 마지막 ACK 유실에 대비해 잠시 대기
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>OSI 7계층이란?</strong> <sub> · 10.18 · 네트워크 · 학습 노트</sub></summary>
+
+- **정의**　네트워크 통신을 7단계로 나눈 모델 (물리 → 데이터 링크 → 네트워크 → 전송 → 세션 → 표현 → 응용)
+- **주요 계층**　네트워크 계층은 IP·라우팅, 전송 계층은 TCP/UDP, 응용 계층은 HTTP·DNS
+- **장점**　문제 발생 지점을 찾기 쉽고 계층별로 독립적으로 변경 가능, 실제 인터넷은 TCP/IP 4계층 모델 사용
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>동기/비동기, 블로킹/논블로킹의 차이는?</strong> <sub> · 10.17 · 운영체제 · 학습 노트</sub></summary>
+
+- **동기/비동기**　작업 결과를 호출한 쪽이 직접 기다려 처리하는지(동기), 완료 알림·콜백으로 받는지(비동기)
+- **블로킹/논블로킹**　호출한 함수가 제어권을 바로 돌려주는지 여부
+- **조합**　두 개념은 별개라 비동기+논블로킹, 동기+블로킹 등 조합이 가능
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>페이지 교체 알고리즘은?</strong> <sub> · 10.16 · 운영체제 · 학습 노트</sub></summary>
+
+- **정의**　메모리가 가득 찼을 때 어떤 페이지를 내보낼지 정하는 방법
+- **종류**　FIFO(먼저 들어온 것), LRU(가장 오래 사용 안 한 것), LFU(사용 횟수가 가장 적은 것), OPT(앞으로 가장 오래 안 쓸 것, 이론상 최적)
+- **실제**　구현 가능하면서 성능이 좋은 LRU 계열을 주로 사용
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>가상 메모리와 페이징이란?</strong> <sub> · 10.15 · 운영체제 · 학습 노트</sub></summary>
+
+- **가상 메모리**　실제 메모리보다 큰 주소 공간을 제공하고, 필요한 부분만 메모리에 올리는 기법
+- **페이징**　메모리를 고정 크기 페이지/프레임으로 나누고 페이지 테이블로 주소 변환, 외부 단편화 없음
+- **페이지 폴트**　필요한 페이지가 메모리에 없으면 디스크에서 가져옴
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>뮤텍스와 세마포어의 차이는?</strong> <sub> · 10.14 · 운영체제 · 학습 노트</sub></summary>
+
+- **뮤텍스**　하나의 스레드만 임계 구역에 들어가게 하는 락, 락을 건 스레드만 해제 가능
+- **세마포어**　카운터 값만큼 여러 스레드의 동시 접근 허용, 소유 개념 없이 다른 스레드도 해제 가능
+- **차이**　카운터가 1인 이진 세마포어는 뮤텍스와 비슷하지만 소유권 유무가 다름
+
+</details>
+
+<details>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>교착 상태(Deadlock)란?</strong> <sub> · 10.13 · 운영체제 · 학습 노트</sub></summary>
+
+- **정의**　둘 이상의 프로세스가 서로가 가진 자원을 기다리며 무한히 멈춰 있는 상태
+- **발생 조건**　상호 배제, 점유와 대기, 비선점, 순환 대기 (4가지 모두 만족해야 발생)
+- **해결**　예방(조건 하나를 깨기), 회피(은행원 알고리즘), 탐지 후 회복
+
+</details>
