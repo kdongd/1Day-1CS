@@ -1,4 +1,4 @@
-# <img src="https://api.iconify.design/lucide/book-open-text.svg?color=%239B795F" width="30" height="30" alt="" /> 1day-1CS · 매일 한 문제
+# <img src="https://api.iconify.design/lucide/book-open-text.svg?color=%239B795F" width="30" height="30" alt="" /> 1Day-1CS · 매일 한 문제
 
 백엔드 개발자 면접을 준비하며, 매일 공부한 질문과 답을 적습니다. 2026년 11월 5일부터는 공부한 내용을 면접관과 지원자가 대화하는 릴스로도 만들고 있습니다.
 
@@ -13,6 +13,16 @@
 <a id="log-2026-12"></a>
 
 ## 2026년 12월
+
+<details open>
+<summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>JPA 영속성 컨텍스트란 무엇인가요?</strong> <sub> · 12.02 · Spring/JPA · 릴스 No.024</sub></summary>
+
+- **영속성 컨텍스트**　엔티티 매니저가 엔티티를 관리하는 공간이다. 같은 영속성 컨텍스트에서는 같은 타입과 식별자를 가진 엔티티를 하나의 객체로 관리한다.
+- **1차 캐시**　같은 회원을 `find()`로 두 번 조회하면, 두 번째 호출에서는 추가 `SELECT` 없이 처음 조회한 객체를 반환한다.
+- **꼬리질문 · 변경 감지는 어떻게 동작하나요?**　하이버네이트는 보통 엔티티를 조회할 때 필드 값의 사본을 보관한다. 트랜잭션 안에서 관리 중인 회원의 이름을 바꾸면, 플러시할 때 사본과 현재 값을 비교해 별도의 `save()` 호출 없이 `UPDATE`를 실행한다.
+- **플러시와 커밋**　플러시는 변경 내용을 DB에 반영하는 과정이다. 플러시 후에도 롤백할 수 있으며, 변경은 커밋할 때 확정된다.
+
+</details>
 
 <details open>
 <summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>중복 결제를 어떻게 막을까요?</strong> <sub> · 12.01 · API 설계 · 릴스 No.023</sub></summary>
