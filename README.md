@@ -15,14 +15,14 @@
 ## 2026년 12월
 
 <details open>
-<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Checked 예외와 Unchecked 예외는 어떻게 다른가요?</strong> <sub> · 12.03 · Java · 학습 노트 No.037</sub></summary>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>이진 탐색 트리란 무엇인가요?</strong> <sub> · 12.03 · 자료구조 · 학습 노트 No.030</sub></summary>
 
-- **Checked 예외**　`IOException`처럼 컴파일러가 처리 여부를 검사한다. 예외가 발생할 수 있는 코드는 `try-catch`로 감싸거나 메서드에 `throws`를 선언해야 한다.
-- **Unchecked 예외**　`IllegalArgumentException` 같은 `RuntimeException` 계열과 `Error` 계열이 해당한다. 컴파일러는 `catch`나 `throws`를 요구하지 않는다.
-- **꼬리질문 · 스프링 트랜잭션 롤백과의 관계는?**　예외가 `@Transactional` 메서드 밖으로 전파되면 스프링은 기본적으로 `RuntimeException`이나 `Error`에 대해 롤백한다. Checked 예외만으로는 롤백하지 않아 그전까지의 DB 변경이 커밋될 수 있다.
-- **예시**　주문을 저장한 뒤 영수증 파일을 쓰다가 `IOException`이 발생했을 때 주문 저장도 취소하려면 `@Transactional(rollbackFor = IOException.class)`를 지정하고 예외를 메서드 밖으로 전파한다. [Spring 공식 문서](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html)
+- **정의**　중복 키가 없다고 할 때, 각 노드의 왼쪽 서브트리에는 그 노드보다 작은 키만, 오른쪽 서브트리에는 큰 키만 있는 이진 트리다.
+- **탐색**　찾는 키를 현재 노드의 키와 비교해 작으면 왼쪽, 크면 오른쪽으로 내려간다. 루트에서 한 경로만 따라가므로 탐색 시간은 트리의 높이 `h`에 따라 `O(h)`다.
+- **꼬리질문 · 한쪽으로 치우치면 어떻게 되나요?**　빈 트리에 `1, 2, 3, 4`를 차례로 삽입하면 오른쪽 자식만 이어져 `4`를 찾을 때 네 노드를 모두 거친다. 키가 `n`개면 최악의 탐색 시간은 `O(n)`이다. AVL 트리나 레드블랙 트리는 삽입·삭제 후에도 높이를 `O(log n)`으로 유지해 최악의 경우에도 `O(log n)`에 탐색할 수 있다.
 
 </details>
+
 
 <details open>
 <summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>JPA 영속성 컨텍스트란 무엇인가요?</strong> <sub> · 12.02 · Spring/JPA · 릴스 No.024</sub></summary>
