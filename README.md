@@ -15,6 +15,16 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Checked 예외와 Unchecked 예외는 어떻게 다른가요?</strong> <sub> · 12.03 · Java · 학습 노트 No.037</sub></summary>
+
+- **Checked 예외**　`IOException`처럼 컴파일러가 처리 여부를 검사한다. 예외가 발생할 수 있는 코드는 `try-catch`로 감싸거나 메서드에 `throws`를 선언해야 한다.
+- **Unchecked 예외**　`IllegalArgumentException` 같은 `RuntimeException` 계열과 `Error` 계열이 해당한다. 컴파일러는 `catch`나 `throws`를 요구하지 않는다.
+- **꼬리질문 · 스프링 트랜잭션 롤백과의 관계는?**　예외가 `@Transactional` 메서드 밖으로 전파되면 스프링은 기본적으로 `RuntimeException`이나 `Error`에 대해 롤백한다. Checked 예외만으로는 롤백하지 않아 그전까지의 DB 변경이 커밋될 수 있다.
+- **예시**　주문을 저장한 뒤 영수증 파일을 쓰다가 `IOException`이 발생했을 때 주문 저장도 취소하려면 `@Transactional(rollbackFor = IOException.class)`를 지정하고 예외를 메서드 밖으로 전파한다. [Spring 공식 문서](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html)
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>JPA 영속성 컨텍스트란 무엇인가요?</strong> <sub> · 12.02 · Spring/JPA · 릴스 No.024</sub></summary>
 
 - **영속성 컨텍스트**　엔티티 매니저가 엔티티를 관리하는 공간이다. 같은 영속성 컨텍스트에서는 같은 타입과 식별자를 가진 엔티티를 하나의 객체로 관리한다.
