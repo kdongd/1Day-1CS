@@ -15,6 +15,25 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>포워드 프록시와 리버스 프록시의 차이는?</strong> <sub> · 12.06 · 네트워크 · 학습 노트 No.032</sub></summary>
+
+- **포워드 프록시(Forward Proxy)**　클라이언트를 대신해 외부 서버에 요청을 보내는 중간 서버다. 클라이언트의 IP를 숨기거나 외부 사이트 접근 제어, 캐싱 등에 활용한다.
+- **리버스 프록시(Reverse Proxy)**　서버를 대신해 클라이언트의 요청을 받아 내부 서버로 전달하는 중간 서버다. 내부 서버 주소를 노출하지 않고 SSL/TLS 처리, 로드 밸런싱 등에 활용한다.
+- **꼬리질문 · Spring Boot 서버 앞에 Nginx를 두는 이유는?**　Nginx가 외부 요청과 HTTPS 연결을 처리하고 내부 Spring Boot 서버로 요청을 전달한다. 이를 통해 애플리케이션 서버를 직접 노출하지 않고 여러 서버로 트래픽을 분산하거나 정적 파일을 처리할 수 있다.
+
+</details>
+
+<details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>데이터베이스 커넥션 풀이란 무엇인가요?</strong> <sub> · 12.05 · 데이터베이스 · 학습 노트 No.031</sub></summary>
+
+- **정의**　데이터베이스와의 연결(Connection)을 미리 생성하거나 필요에 따라 생성한 뒤 일정 개수만큼 유지하고 재사용하는 방식이다.
+- **사용 이유**　요청마다 DB 연결을 생성하고 종료하면 네트워크 통신과 인증 과정에서 비용이 발생한다. 커넥션 풀을 사용하면 기존 연결을 재사용해 응답 시간을 줄이고 DB 연결 수를 관리할 수 있다.
+- **동작 원리**　요청 발생 → 커넥션 풀에서 연결 획득 → SQL 실행 → 사용한 연결을 풀에 반환한다. Spring Boot에서는 일반적으로 HikariCP를 사용한다.
+- **꼬리질문 · 커넥션 풀의 크기는 클수록 좋은가요?**　아니다. 연결 수가 지나치게 많으면 DB의 메모리 사용량과 동시 작업 간 자원 경합이 증가할 수 있다. 반대로 너무 적으면 요청이 연결을 기다리거나 타임아웃이 발생하므로 서버 자원과 실제 부하에 맞게 설정해야 한다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>이진 탐색 트리란 무엇인가요?</strong> <sub> · 12.03 · 자료구조 · 학습 노트 No.030</sub></summary>
 
 - **정의**　중복 키가 없다고 할 때, 각 노드의 왼쪽 서브트리에는 그 노드보다 작은 키만, 오른쪽 서브트리에는 큰 키만 있는 이진 트리다.
