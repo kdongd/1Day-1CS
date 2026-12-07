@@ -15,6 +15,16 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Flyway란 무엇이며 왜 사용하나요?</strong> <sub> · 12.07 · 데이터베이스 · 학습 노트 No.033</sub></summary>
+
+- **정의**　데이터베이스의 스키마 변경을 버전별로 관리하고 자동으로 적용하는 데이터베이스 마이그레이션 도구다.
+- **사용 이유**　개발 환경과 운영 환경의 데이터베이스 구조를 일관되게 관리하고, 변경 이력을 추적하며 수동 SQL 실행으로 인한 실수를 줄일 수 있다.
+- **동작 원리**　V1__init.sql, V2__add_column.sql과 같은 버전별 SQL 파일을 순서대로 실행하고, 실행 이력과 체크섬을 flyway_schema_history 테이블에 저장한다. 이미 성공적으로 실행된 버전별 마이그레이션은 다시 실행하지 않는다.
+- **꼬리질문 · 이미 실행된 마이그레이션 파일을 수정하면 어떻게 되나요?**　저장된 체크섬과 수정된 파일의 체크섬이 달라져 검증 오류가 발생한다. 따라서 기존 파일을 수정하지 않고 새로운 버전의 마이그레이션 파일을 추가해 변경 사항을 반영해야 한다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>포워드 프록시와 리버스 프록시의 차이는?</strong> <sub> · 12.06 · 네트워크 · 학습 노트 No.032</sub></summary>
 
 - **포워드 프록시(Forward Proxy)**　클라이언트를 대신해 외부 서버에 요청을 보내는 중간 서버다. 클라이언트의 IP를 숨기거나 외부 사이트 접근 제어, 캐싱 등에 활용한다.
