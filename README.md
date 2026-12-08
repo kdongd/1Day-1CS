@@ -15,6 +15,17 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>멱등성(Idempotency)이란 무엇인가요?</strong> <sub> · 12.08 · 백엔드 실무 · 학습 노트 No.034</sub></summary>
+
+- **정의**　동일한 요청을 한 번 실행하든 여러 번 실행하든 서버의 최종 상태에 미치는 영향이 동일한 성질이다.
+- **사용 이유**　네트워크 장애, 응답 지연, 사용자의 중복 클릭 등으로 동일한 요청이 반복되어도 중복 결제나 중복 주문과 같은 데이터 정합성 문제를 방지하기 위해 사용한다.
+- **구현 방법**　요청마다 고유한 멱등성 키(Idempotency Key)를 부여하고 DB의 UNIQUE 제약조건을 통해 중복 처리를 방지한다. 이미 처리된 요청이라면 저장된 처리 결과를 반환하도록 구현할 수 있다.
+- **HTTP 메서드**　GET, PUT, DELETE는 멱등성을 가지도록 정의되어 있으며, POST는 기본적으로 멱등성을 보장하지 않는다.
+- **꼬리질문 · 결제 요청에서 서버는 처리를 완료했지만 클라이언트가 응답을 받지 못했다면?**　클라이언트가 동일한 멱등성 키로 다시 요청하면 서버는 결제를 새로 처리하지 않고 기존 결제 결과를 반환한다. 이를 통해 중복 결제를 방지할 수 있다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Flyway란 무엇이며 왜 사용하나요?</strong> <sub> · 12.07 · 데이터베이스 · 학습 노트 No.033</sub></summary>
 
 - **정의**　데이터베이스의 스키마 변경을 버전별로 관리하고 자동으로 적용하는 데이터베이스 마이그레이션 도구다.
