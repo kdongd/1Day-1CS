@@ -15,6 +15,17 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>WebSocket이란 무엇이며 HTTP와 어떤 차이가 있나요?</strong> <sub> · 12.09 · 네트워크 · 학습 노트 No.035</sub></summary>
+
+- **정의**　WebSocket은 클라이언트와 서버가 하나의 연결을 유지하면서 양방향으로 데이터를 주고받을 수 있는 통신 프로토콜이다.
+- **사용 이유**　서버에 새로운 데이터가 발생했을 때 클라이언트의 요청을 기다리지 않고 데이터를 전달할 수 있다. 실시간 채팅, 멀티플레이 게임, 주식 시세 갱신 등에 활용된다.
+- **동작 원리**　일반적인 HTTP/1.1 환경에서는 클라이언트가 HTTP 요청을 통해 연결 전환을 요청하고, 서버가 101 Switching Protocols로 응답하면 WebSocket 연결이 수립된다. 이후 양쪽에서 자유롭게 메시지를 주고받을 수 있다.
+- **HTTP와의 차이**　HTTP는 기본적으로 클라이언트의 요청에 서버가 응답하는 방식이다. 반면 WebSocket은 연결을 유지하면서 클라이언트와 서버 모두 먼저 메시지를 전송할 수 있다.
+- **꼬리질문 · 모든 통신을 WebSocket으로 처리하면 더 좋은가요?**　아니다. 연결을 지속적으로 유지해야 하므로 서버의 자원 관리와 연결 복구 등의 부담이 발생한다. 일반적인 데이터 조회 및 CRUD는 HTTP로 처리하고, 실시간 양방향 통신이 필요한 기능에 WebSocket을 사용하는 것이 적절하다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>멱등성(Idempotency)이란 무엇인가요?</strong> <sub> · 12.08 · 백엔드 실무 · 학습 노트 No.034</sub></summary>
 
 - **정의**　동일한 요청을 한 번 실행하든 여러 번 실행하든 서버의 최종 상태에 미치는 영향이 동일한 성질이다.
