@@ -15,6 +15,16 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>서킷 브레이커(Circuit Breaker)란 무엇인가요?</strong> <sub> · 12.11 · 백엔드 실무 · 학습 노트 No.037</sub></summary>
+
+- **정의**　외부 서비스의 장애가 반복될 때 요청을 일시적으로 차단하여 다른 서비스로 장애가 전파되는 것을 방지하는 설계 패턴이다.
+- **동작 방식**　CLOSED(정상 요청 전달) → OPEN(실패율이 기준에 도달하면 요청 차단) → HALF-OPEN(제한된 요청으로 복구 여부 확인)의 세 가지 상태로 동작한다.
+- **사용 이유**　장애가 발생한 서비스에 지속적으로 요청을 보내면 스레드와 커넥션 등의 자원이 고갈될 수 있기 때문이다. 외부 결제 API, 마이크로서비스 간 통신 등에 활용한다.
+- **꼬리질문 · Retry와 Circuit Breaker의 차이는?**　Retry는 일시적인 실패를 해결하기 위해 요청을 재시도하는 방식이고, Circuit Breaker는 반복적인 실패가 발생할 때 요청을 차단하여 장애의 확산을 방지하는 방식이다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/clapperboard.svg?color=%23688B85" width="18" height="18" alt="" /> <strong>전략 패턴이란 무엇인가요?</strong> <sub> · 12.10 · 디자인 패턴 · 릴스 No.025</sub></summary>
 
 - **전략 패턴(Strategy Pattern)**　같은 문제를 푸는 여러 알고리즘을 각각 독립된 전략으로 구현하고, 공통 인터페이스를 통해 서로 교체할 수 있게 하는 행동 디자인 패턴이다.
