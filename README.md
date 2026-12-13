@@ -14,6 +14,31 @@
 
 ## 2026년 12월
 
+
+<details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>메시지 큐(Message Queue)란 무엇인가요?</strong> <sub> · 12.13 · 백엔드 실무 · 학습 노트 No.039</sub></summary>
+
+- **정의**　서비스 간에 전달할 메시지를 저장하고 수신자가 비동기적으로 처리할 수 있도록 하는 메시지 전달 방식이다.
+- **동작 원리**　생산자(Producer)가 메시지를 큐에 전달하면 소비자(Consumer)가 메시지를 가져와 처리한다.
+- **사용 이유**　서비스 간 결합도를 낮추고 요청이 일시적으로 집중되더라도 작업을 저장해 순차적 또는 병렬적으로 처리할 수 있다.
+- **활용 예시**　이메일 발송, 주문 처리, 알림 전송 등 즉시 처리 결과를 반환할 필요가 없는 작업에 활용한다.
+- **꼬리질문 · 소비자가 메시지를 처리하던 중 장애가 발생하면 어떻게 되나요?**　메시지 확인 응답(ACK)을 기반으로 처리 여부를 확인하고, 미처리 메시지를 다시 전달하도록 구성할 수 있다. 재전달 과정에서 중복 처리가 발생할 수 있으므로 소비자의 멱등성도 고려해야 한다.
+
+</details>
+
+
+
+<details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>MVCC(Multi-Version Concurrency Control)란 무엇인가요?</strong> <sub> · 12.12 · 데이터베이스 · 학습 노트 No.038</sub></summary>
+
+- **정의**　데이터의 여러 버전을 관리하여 여러 트랜잭션이 동시에 데이터에 접근할 수 있도록 하는 동시성 제어 방식이다.
+- **사용 이유**　읽기와 쓰기 작업 사이의 락 경합을 줄여 데이터베이스의 동시 처리 성능을 높이기 위해 사용한다.
+- **동작 원리**　데이터가 변경되면 이전 버전을 참조할 수 있도록 관리하고, 각 트랜잭션은 격리 수준과 스냅샷에 따라 자신에게 보이는 데이터 버전을 조회한다.
+- **꼬리질문 · MySQL과 PostgreSQL의 MVCC 구현 방식은 어떻게 다른가요?**　MySQL의 InnoDB는 Undo Log를 활용하여 이전 데이터 버전을 복원하고, PostgreSQL은 테이블 내부에 여러 행 버전을 저장하며 VACUUM을 통해 불필요한 버전을 정리한다.
+
+</details>
+
+
 <details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>서킷 브레이커(Circuit Breaker)란 무엇인가요?</strong> <sub> · 12.11 · 백엔드 실무 · 학습 노트 No.037</sub></summary>
 
