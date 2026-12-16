@@ -15,6 +15,18 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>LEFT JOIN에서 ON절과 WHERE절에 조건을 작성하는 것의 차이는 무엇인가요?</strong> <sub> · 12.16 · 데이터베이스 · 학습 노트 No.042</sub></summary>
+
+- **ON절**　두 테이블의 행을 어떤 조건으로 연결할지 결정한다. LEFT JOIN에서는 조건을 만족하는 오른쪽 테이블의 행이 없어도 왼쪽 테이블의 행은 유지되며, 오른쪽 테이블의 컬럼은 `NULL`로 채워진다.
+- **WHERE절**　조인 결과에서 조건을 만족하는 행만 남긴다. 오른쪽 테이블의 컬럼에 `NULL`을 허용하지 않는 조건을 작성하면 매칭되지 않은 행도 제거된다.
+- **동작 원리**　SQL의 논리적 실행 순서는 `FROM → ON → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`이므로 조건을 적용하는 단계에 따라 결과가 달라질 수 있다.
+- **활용 예시**　모든 회원의 결제 완료 주문을 조회할 때 `LEFT JOIN orders o ON c.id = o.customer_id AND o.status = 'PAID'`로 작성하면 결제 완료 주문이 없는 회원도 조회된다. 반면 `LEFT JOIN orders o ON c.id = o.customer_id WHERE o.status = 'PAID'`로 작성하면 결제 완료 주문이 있는 회원만 조회된다.
+- **주의사항**　LEFT JOIN을 사용하더라도 WHERE절에서 오른쪽 테이블의 컬럼에 `NULL`을 허용하지 않는 조건을 적용하면 INNER JOIN과 동일한 결과가 나올 수 있다.
+- **꼬리질문 · LEFT JOIN으로 회원별 주문 건수를 조회할 때 COUNT(*)와 COUNT(o.id)의 차이는 무엇인가요?**　`COUNT(*)`는 조인 결과의 모든 행을 집계하므로 주문이 없는 회원도 1건으로 계산된다. 반면 `COUNT(o.id)`는 `NULL`을 제외하고 집계하므로 주문 ID가 기본 키라면 주문이 없는 회원은 0건으로 정확하게 계산된다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>얕은 복사(Shallow Copy)와 깊은 복사(Deep Copy)의 차이는 무엇인가요?</strong> <sub> · 12.15 · Java · 학습 노트 No.041</sub></summary>
 
 - **얕은 복사(Shallow Copy)**　새로운 객체를 생성하고 기본 타입 필드는 값을 복사하며, 참조 타입 필드는 참조값을 복사한다. 따라서 원본과 복사본이 내부 객체를 공유한다.
