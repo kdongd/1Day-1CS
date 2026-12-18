@@ -15,6 +15,19 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>TCP의 흐름 제어(Flow Control)와 혼잡 제어(Congestion Control)의 차이는 무엇인가요?</strong> <sub> · 12.18 · 네트워크 · 학습 노트 No.044</sub></summary>
+
+- **흐름 제어(Flow Control)**　송신자가 수신자의 데이터 처리 능력을 초과하여 데이터를 전송하는 것을 방지하는 기술이다. 수신 버퍼가 가득 차서 데이터가 유실되는 상황을 방지한다.
+- **혼잡 제어(Congestion Control)**　네트워크에 과도한 데이터가 몰려 패킷 손실이나 전송 지연이 발생하는 것을 줄이기 위해 송신자가 데이터 전송량을 조절하는 기술이다.
+- **흐름 제어의 동작 원리**　수신자는 현재 수신 가능한 데이터의 크기를 수신 윈도우(`rwnd`, Receive Window)를 통해 송신자에게 알린다. 송신자는 슬라이딩 윈도우(Sliding Window) 방식을 사용하여 해당 범위 내에서 데이터를 전송한다.
+- **혼잡 제어의 동작 원리**　송신자는 패킷 손실, ACK 수신 상황, 전송 지연 등을 바탕으로 네트워크의 혼잡 상태를 추정하고 혼잡 윈도우(`cwnd`, Congestion Window)의 크기를 조절한다.
+- **대표적인 혼잡 제어 기법**　Slow Start(느린 시작), Congestion Avoidance(혼잡 회피), Fast Retransmit(빠른 재전송), Fast Recovery(빠른 회복)가 있다. 구체적인 동작 방식은 혼잡 제어 알고리즘에 따라 달라진다.
+- **차이점**　흐름 제어는 송신자와 수신자 간의 처리 속도 차이를 해결하기 위한 것이고, 혼잡 제어는 네트워크 자체의 처리 용량을 초과하는 문제를 해결하기 위한 것이다.
+- **꼬리질문 · 흐름 제어와 혼잡 제어가 동시에 적용되면 실제 전송 가능한 데이터의 크기는 어떻게 결정되나요?**　송신자는 수신 윈도우와 혼잡 윈도우 중 더 작은 값인 `min(rwnd, cwnd)`을 기준으로 아직 확인 응답을 받지 않은 데이터의 양을 제한한다. 예를 들어 `rwnd`가 64KB이고 `cwnd`가 32KB라면 최대 32KB까지 확인 응답을 기다리지 않고 전송할 수 있다. 이미 12KB를 전송하고 확인 응답을 받지 못했다면 추가로 전송할 수 있는 데이터는 20KB이다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>스프링의 싱글톤 빈은 왜 무상태(Stateless)로 설계해야 하나요?</strong> <sub> · 12.17 · Spring · 학습 노트 No.043</sub></summary>
 
 - **싱글톤 빈(Singleton Bean)**　스프링 컨테이너가 하나의 빈 정의에 대해 하나의 객체를 생성하고 여러 곳에서 공유하도록 관리하는 빈이다. 스프링의 기본 빈 스코프이다.
