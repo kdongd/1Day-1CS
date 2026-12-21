@@ -15,6 +15,20 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Java의 오토박싱(Auto Boxing)과 언박싱(Unboxing)이란 무엇인가요?</strong> <sub> · 12.21 · Java · 학습 노트 No.048</sub></summary>
+
+- **래퍼 클래스(Wrapper Class)**　기본 타입(Primitive Type)의 값을 객체로 다룰 수 있도록 감싸는 클래스이다. 대표적으로 `int`는 `Integer`, `long`은 `Long`, `double`은 `Double`, `boolean`은 `Boolean`에 대응한다.
+- **오토박싱(Auto Boxing)**　기본 타입의 값을 대응하는 래퍼 클래스 객체로 자동 변환하는 기능이다. 예를 들어 `Integer num = 10;`은 `Integer num = Integer.valueOf(10);`과 같은 방식으로 처리된다.
+- **언박싱(Unboxing)**　래퍼 클래스 객체에서 기본 타입의 값을 꺼내는 과정이다. 예를 들어 `Integer num = 10;`에서 `int value = num;`을 실행하면 `int value = num.intValue();`와 같은 방식으로 처리된다.
+- **사용 이유**　Java의 제네릭은 기본 타입을 타입 인자로 직접 사용할 수 없으므로 `List<Integer>`와 같은 컬렉션에 기본 타입의 값을 저장하거나 꺼낼 때 편리하게 사용할 수 있다.
+- **동작 원리**　개발자가 직접 형 변환 코드를 작성하지 않아도 컴파일러가 필요한 위치에 `Integer.valueOf()`나 `intValue()` 등의 메서드 호출을 자동으로 추가한다.
+- **성능상 주의사항**　반복문에서 불필요한 박싱과 언박싱이 반복되면 객체 생성 및 가비지 컬렉션 비용이 증가할 수 있다. 따라서 대량의 산술 연산을 수행하고 `null`을 표현할 필요가 없다면 기본 타입을 사용하는 것이 유리하다.
+- **NullPointerException 발생 가능성**　래퍼 클래스는 참조 타입이므로 `null`을 가질 수 있다. `Integer num = null;`인 상태에서 `int value = num;`을 실행하면 언박싱 과정에서 `null`인 객체의 `intValue()`를 호출하게 되어 `NullPointerException`이 발생한다.
+- **꼬리질문 · HashMap에서 getOrDefault()를 사용해도 언박싱 과정에서 NullPointerException이 발생할 수 있나요?**　발생할 수 있다. `getOrDefault()`는 해당 키가 존재하지 않을 때 기본값을 반환한다. `map.put("A", null);`처럼 키가 존재하지만 값이 `null`이라면 `int value = map.getOrDefault("A", 0);`을 실행해도 `null`이 반환되어 언박싱 과정에서 예외가 발생한다. 이러한 경우 `Objects.requireNonNullElse(map.get("A"), 0)`을 사용하면 키가 없거나 값이 `null`인 경우 모두 기본값으로 처리할 수 있다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>재고가 1개 남은 상품에 동시에 두 건의 주문이 들어오면 어떻게 초과 판매를 방지할 수 있나요?</strong> <sub> · 12.21 · 데이터베이스 · 학습 노트 No.047</sub></summary>
 
 - **문제 원인**　여러 요청이 동시에 공유 데이터에 접근하고 수정할 때 실행 순서에 따라 결과가 달라지는 경쟁 상태(Race Condition)가 발생할 수 있다.
