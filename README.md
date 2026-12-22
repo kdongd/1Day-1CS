@@ -15,6 +15,19 @@
 ## 2026년 12월
 
 <details open>
+<summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>단위 테스트(Unit Test)와 통합 테스트(Integration Test)의 차이는 무엇인가요?</strong> <sub> · 12.22 · 테스트 · 학습 노트 No.049</sub></summary>
+
+- **단위 테스트(Unit Test)**　메서드나 클래스 등 작은 단위의 코드가 의도한 대로 동작하는지 독립적으로 검증하는 테스트이다. 외부 의존성이 필요한 경우 Mock이나 Stub 등의 테스트 대역을 활용하여 테스트 대상의 로직에 집중할 수 있다.
+- **통합 테스트(Integration Test)**　두 개 이상의 컴포넌트가 서로 연동되는 과정에서 정상적으로 동작하는지 검증하는 테스트이다. 실제 데이터베이스와의 연동, 트랜잭션 처리, 객체 간 상호작용 등을 검증할 수 있다.
+- **단위 테스트의 장단점**　일반적으로 실행 속도가 빠르고 테스트 실패 시 문제의 원인을 파악하기 쉽다. 다만 개별 로직이 정상적으로 동작하더라도 실제 컴포넌트 간 연동 과정에서 발생하는 문제는 발견하기 어렵다.
+- **통합 테스트의 장단점**　실제 실행 환경에 가까운 조건에서 여러 컴포넌트의 연동을 검증할 수 있다. 다만 테스트 환경 구성과 데이터 관리가 필요하며, 일반적으로 실행 시간이 길고 실패 원인을 파악하기 어려울 수 있다.
+- **활용 예시**　쇼핑몰 주문 기능에서 10% 할인 쿠폰을 적용했을 때 10,000원의 주문 금액이 9,000원으로 계산되는지 검증하는 것은 단위 테스트이다. 실제 데이터베이스에서 쿠폰을 조회하고 할인 금액을 계산한 뒤 주문 정보 저장과 쿠폰 사용 상태 변경이 정상적으로 이루어지는지 검증하는 것은 통합 테스트이다.
+- **Spring에서의 활용**　단위 테스트는 JUnit과 Mockito를 활용하여 스프링 컨테이너를 실행하지 않고 작성할 수 있다. 통합 테스트는 `@SpringBootTest`를 활용하여 애플리케이션 컨텍스트를 구성하거나 `@DataJpaTest`를 활용하여 JPA 관련 컴포넌트와 데이터베이스의 연동을 검증할 수 있다.
+- **꼬리질문 · Mock과 Stub의 차이는 무엇인가요?**　Stub은 테스트에 필요한 미리 정해진 응답을 반환하는 테스트 대역이고, Mock은 특정 메서드가 어떤 인자로 몇 번 호출되었는지 등의 상호작용을 검증하는 테스트 대역이다. 예를 들어 결제 API가 성공 응답을 반환하도록 설정하는 것은 Stub의 역할이고, 결제 API가 정확히 한 번 호출되었는지 검증하는 것은 Mock의 역할이다. Mockito로 생성한 객체는 두 역할을 모두 수행할 수 있다.
+
+</details>
+
+<details open>
 <summary><img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%239B795F" width="18" height="18" alt="" /> <strong>Java의 오토박싱(Auto Boxing)과 언박싱(Unboxing)이란 무엇인가요?</strong> <sub> · 12.21 · Java · 학습 노트 No.048</sub></summary>
 
 - **래퍼 클래스(Wrapper Class)**　기본 타입(Primitive Type)의 값을 객체로 다룰 수 있도록 감싸는 클래스이다. 대표적으로 `int`는 `Integer`, `long`은 `Long`, `double`은 `Double`, `boolean`은 `Boolean`에 대응한다.
